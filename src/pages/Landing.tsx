@@ -1,10 +1,9 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookOpen, Users, FileText, MessageSquare, GraduationCap, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Landing = () => {
-  const [userType, setUserType] = useState<"student" | "teacher" | null>(null);
 
   const features = [
     {
@@ -31,34 +30,13 @@ const Landing = () => {
 
   return (
     <div className="min-h-screen bg-gradient-soft">
-      {/* Header */}
-      <header className="border-b bg-team-surface/80 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-white" />
-            </div>
-            <h1 className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-              English Teams
-            </h1>
-          </div>
-          <div className="flex items-center gap-3">
-            <Button variant="outline" onClick={() => console.log("Navigate to login")}>
-              Sign In
-            </Button>
-            <Button className="bg-team-primary hover:bg-team-primary/90" onClick={() => console.log("Navigate to register")}>
-              Get Started
-            </Button>
-          </div>
-        </div>
-      </header>
 
       {/* Hero Section */}
       <section className="max-w-6xl mx-auto px-6 py-20 text-center">
         <div className="space-y-6">
           <h1 className="text-4xl md:text-6xl font-bold">
             <span className="bg-gradient-primary bg-clip-text text-transparent">
-              English Teams
+              Class Connect
             </span>
             <br />
             <span className="text-foreground">Class Hub</span>
@@ -71,19 +49,23 @@ const Landing = () => {
             <Button 
               size="lg" 
               className="bg-team-primary hover:bg-team-primary/90 text-lg px-8 py-6"
-              onClick={() => console.log("Navigate to register")}
+              asChild
             >
-              Join as Student
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <Link to="/register">
+                Join as Student
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
             <Button 
               size="lg" 
               variant="outline" 
               className="border-team-primary text-team-primary hover:bg-team-primary/5 text-lg px-8 py-6"
-              onClick={() => console.log("Navigate to teacher register")}
+              asChild
             >
-              I'm a Teacher
-              <GraduationCap className="ml-2 h-5 w-5" />
+              <Link to="/register">
+                I'm a Teacher
+                <GraduationCap className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
           </div>
         </div>
@@ -179,10 +161,12 @@ const Landing = () => {
               size="lg" 
               variant="secondary"
               className="bg-white text-team-primary hover:bg-white/90 text-lg px-8 py-6"
-              onClick={() => console.log("Navigate to register")}
+              asChild
             >
-              Get Started Now
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <Link to="/register">
+                Get Started Now
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
           </CardContent>
         </Card>
@@ -196,7 +180,7 @@ const Landing = () => {
               <BookOpen className="w-4 h-4 text-white" />
             </div>
             <span className="font-semibold bg-gradient-primary bg-clip-text text-transparent">
-              English Teams
+              Class Connect
             </span>
           </div>
           <p className="text-sm text-muted-foreground">
